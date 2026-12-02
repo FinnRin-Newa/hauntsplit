@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HauntSplit 🎃 — Split the bill, not the friendship</title>
+<meta name="description" content="HauntSplit is a spooky expense splitter for Halloween parties and group trips. Add the crew, log what you spent, and see who owes whom — in seconds, offline." />
+  <script type="module" crossorigin src="/assets/index-Cxk66Xhp.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DU0hSSrY.css">
+</head>
+<body>
+<div class="fog"></div>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">🎃</span>
+    <div>
+      <h1>HauntSplit</h1>
+      <p class="tagline">Split the bill, not the friendship.</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="demoBtn" class="btn ghost-btn" type="button">👻 Load demo party</button>
+    <button id="newGroupBtn" class="btn" type="button">+ New haunt</button>
+  </div>
+</header>
+
+<main>
+  <section class="card group-card">
+    <h2>🕸️ Your haunt</h2>
+    <label>Group name <input id="groupName" type="text" value="Haunted House Party" maxlength="60" /></label>
+    <label>Currency
+      <select id="currency">
+        <option value="USD">$ USD</option>
+        <option value="CNY">¥ CNY</option>
+        <option value="EUR">€ EUR</option>
+        <option value="GBP">£ GBP</option>
+        <option value="JPY">¥ JPY</option>
+      </select>
+    </label>
+    <div class="stats">
+      <div class="stat"><span class="stat-num" id="statTotal">$0.00</span><span class="stat-label">total spent</span></div>
+      <div class="stat"><span class="stat-num" id="statCount">0</span><span class="stat-label">expenses</span></div>
+      <div class="stat"><span class="stat-num" id="statPeople">0</span><span class="stat-label">in the crew</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🧟 The crew</h2>
+    <div id="memberList" class="member-list"></div>
+    <form id="memberForm" class="inline-form">
+      <input id="memberName" type="text" placeholder="Add a ghoul… e.g. Mia" maxlength="30" required />
+      <select id="memberAvatar" aria-label="Avatar"></select>
+      <button class="btn" type="submit">Add to crew</button>
+    </form>
+    <p class="hint">Everyone gets a spooky avatar. Tap ✕ to remove someone with no expenses.</p>
+  </section>
+
+  <section class="card">
+    <h2>🕯️ Log an expense</h2>
+    <form id="expenseForm" class="expense-form">
+      <label>What was it? <input id="expDesc" type="text" placeholder="Pumpkins, pizza, fog machine…" maxlength="80" required /></label>
+      <label>Amount <input id="expAmount" type="number" min="0.01" step="0.01" placeholder="42.50" required /></label>
+      <label>Paid by <select id="expPayer"></select></label>
+      <label>Category <select id="expCategory"></select></label>
+      <fieldset class="split-field">
+        <legend>Split between</legend>
+        <div id="splitList" class="split-list"></div>
+      </fieldset>
+      <button class="btn primary" type="submit">🪦 Bury this expense</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>💸 Who owes whom</h2>
+    <div id="balances" class="balances"></div>
+    <h3>🪄 Settle up — fewest payments</h3>
+    <ol id="settlePlan" class="settle"></ol>
+    <div class="actions">
+      <button id="copyBtn" class="btn" type="button">📋 Copy summary</button>
+      <button id="clearBtn" class="btn danger" type="button">🧹 Clear all expenses</button>
+    </div>
+    <p id="copyMsg" class="hint" role="status"></p>
+  </section>
+
+  <section class="card">
+    <h2>📊 Where the money went</h2>
+    <div id="categoryBars" class="bars"></div>
+    <h3>📜 Expense log</h3>
+    <ul id="expenseList" class="expense-list"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>HauntSplit — Kiroween 2026 · Costume Contest · Solo entrant Finn Rin · Built 2026-11-29 · Works fully offline; your data never leaves this browser (localStorage).</p>
+</footer>
+</body>
+</html>
