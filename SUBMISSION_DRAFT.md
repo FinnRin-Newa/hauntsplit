@@ -22,7 +22,7 @@ HauntSplit is a spooky expense splitter for Halloween parties and group trips. A
 
 The costume is not decoration, it is the interface: avatars identify people at a glance in the balances and settlement list, category icons make the spending breakdown scannable, and the dark pumpkin-orange palette is built to be read in a dark room at a real party.
 
-Under the hood, money is stored in integer cents throughout, so shares always add up exactly — no $12.499999. The settlement plan is a greedy minimal plan: instead of everyone paying everyone, HauntSplit works out the fewest payments that settle everything (in the demo party, just two). It works fully offline in the browser, with no account, no sign-up, and no tracking, and everything persists in localStorage. Groups support USD, CNY, EUR, GBP, and JPY.
+Under the hood, money is stored in integer cents throughout, so shares always add up exactly — no $12.499999. The settlement plan is a greedy minimal plan: instead of everyone paying everyone, HauntSplit works out the fewest payments that settle everything (in the demo party, just three — all paid by Max). It works fully offline in the browser, with no account, no sign-up, and no tracking, and everything persists in localStorage. Groups support USD, CNY, EUR, GBP, and JPY.
 
 I built HauntSplit because I host group trips and I was tired of the money chat after the party. It is a small, complete product: one screen, one job, done properly.
 
